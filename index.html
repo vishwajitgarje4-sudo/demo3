@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KisanVyapar · Farm to Market</title>
+  <!-- Font Awesome (optional, for check icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f8faf7;
+      color: #1e2f23;
+      line-height: 1.5;
+    }
+
+    /* consistent containers */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+    }
+
+    /* top bars & navigation */
+    .top-header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #d0e0d0;
+      padding: 0.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #1f5e3a;
+    }
+
+    .logo-icon {
+      background-color: #2b7a4b;
+      color: white;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1f3b2c;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #2b7a4b;
+    }
+
+    /* Language Selector - NEW */
+    .language-selector {
+      display: flex;
+      gap: 0.5rem;
+      background: #ecf9ec;
+      padding: 0.3rem;
+      border-radius: 40px;
+      border: 2px solid #b2dbb2;
+      margin: 0 1rem;
+    }
+
+    .lang-btn {
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      border: none;
+      background: transparent;
+      color: #174d26;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.1s;
+    }
+
+    .lang-btn.active {
+      background: #22693c;
+      color: white;
+    }
+
+    .lang-btn:hover {
+      background: #c0e0c0;
+    }
+
+    .lang-btn.active:hover {
+      background: #1a5730;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .auth-buttons a {
+      text-decoration: none;
+      color: #1f3b2c;
+      font-weight: 500;
+    }
+
+    .auth-buttons .register {
+      background-color: #2b7a4b;
+      color: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+    }
+
+    .auth-buttons .register:hover {
+      background-color: #1f5e3a;
+    }
+
+    /* main hero / call to action */
+    .hero-section {
+      background: linear-gradient(145deg, #e6f0e9, #d4e8da);
+      padding: 3rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid #c0d9c0;
+    }
+
+    .hero-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #1b4b31;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 2rem auto;
+      color: #2a4b34;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      background-color: white;
+      color: #1b4b31;
+      border: 2px solid #1b4b31;
+      transition: 0.2s;
+      box-shadow: 0 4px 8px rgba(0,40,0,0.05);
+    }
+
+    .btn-primary {
+      background-color: #1b5e3a;
+      color: white;
+      border: 2px solid #1b5e3a;
+    }
+
+    .btn-primary:hover {
+      background-color: #13472b;
+    }
+
+    .btn-outline:hover {
+      background-color: #ebf5eb;
+    }
+
+    .browse-link {
+      margin-top: 1.8rem;
+    }
+
+    .browse-link a {
+      color: #1b5e3a;
+      font-weight: 600;
+      text-underline-offset: 4px;
+    }
+
+    /* main content sections */
+    .section {
+      padding: 2.5rem 2rem;
+      border-bottom: 1px solid #d4e4d4;
+      background: white;
+    }
+
+    .section-alt {
+      background-color: #f5faf6;
+    }
+
+    .section-header {
+      font-size: 2rem;
+      font-weight: 650;
+      color: #1f4d33;
+      margin-bottom: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* how it works steps */
+    .steps-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .step-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem 1.8rem;
+      flex: 1 1 180px;
+      min-width: 200px;
+      box-shadow: 0 6px 14px rgba(0,40,0,0.05);
+      border: 1px solid #d0e2d0;
+      text-align: left;
+    }
+
+    .step-number {
+      background-color: #1f5e3a;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card p {
+      color: #3d5542;
+    }
+
+    /* why choose us — two columns with checks */
+    .why-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      justify-content: space-between;
+    }
+
+    .why-col {
+      flex: 1 1 280px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2rem 2rem;
+      border: 1px solid #cde0cd;
+      box-shadow: 0 4px 10px rgba(0,30,0,0.02);
+    }
+
+    .why-col h3 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #1a452c;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #bcddbe;
+      padding-bottom: 0.5rem;
+    }
+
+    .check-list {
+      list-style: none;
+    }
+
+    .check-list li {
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      font-size: 1.05rem;
+    }
+
+    .check-list i {
+      color: #1f8a4a;
+      font-size: 1.3rem;
+      min-width: 1.6rem;
+    }
+
+    /* footer */
+    .footer {
+      background: #1c2f23;
+      color: #e0f0e0;
+      padding: 2.5rem 2rem 1.5rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-col p {
+      margin: 0.5rem 0;
+      color: #bdd9c5;
+    }
+
+    .footer-col .logo-area {
+      color: white;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-col .logo-icon {
+      background-color: #479f6b;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-links a {
+      color: #cfead7;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.9rem;
+      color: #94b09c;
+      border-top: 1px solid #3d5e48;
+      padding-top: 1.5rem;
+    }
+
+    /* extra detail: consistent headings small */
+    .small-note {
+      font-size: 0.9rem;
+      color: #4f6d58;
+    }
+
+    hr {
+      border: 1px solid #d0e0d0;
+      margin: 0;
+    }
+
+    /* fix mobile */
+    @media (max-width: 700px) {
+      .top-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: start;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 1.2rem;
+      }
+      .hero-title {
+        font-size: 2rem;
+      }
+      .language-selector {
+        margin: 0.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- header with language selector -->
+  <div class="top-header">
+    <div class="logo-area">
+      <span class="logo-icon">🌾</span>
+      <span>KisanVyapar</span>
+      <span style="font-size:0.8rem; font-weight:400; color:#527a60; margin-left:6px;">– Farm to Market</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">How It Works</a>
+      <a href="#">Why Choose Us</a>
+    </div>
+    
+    <!-- Language Selector - NEW -->
+    <div class="language-selector" id="languageSelector">
+      <a href="?lang=en" class="lang-btn active" onclick="setLanguage('en')">English</a>
+      <a href="?lang=hi" class="lang-btn" onclick="setLanguage('hi')">हिन्दी</a>
+      <a href="?lang=mr" class="lang-btn" onclick="setLanguage('mr')">मराठी</a>
+    </div>
+    
+    <div class="auth-buttons">
+      <a href="login.php">Login</a>
+      <a href="registration.php" class="register">Register</a>
+    </div>
+  </div>
+
+  <!-- Hero: "Direct Farm-to-Market Platform. Eliminate middlemen..." -->
+  <div class="hero-section">
+    <div class="hero-title" id="heroTitle">Farm to Market</div>
+    <p class="hero-sub" id="heroSubtitle">Direct Farm-to-Market Platform. Eliminate middlemen, get fair prices, and build direct relationships between farmers and merchants.</p>
+    <div class="cta-buttons">
+      <a href="registration.php?role=farmer" class="btn btn-primary" id="farmerBtn">I'm a Farmer</a>
+      <a href="registration.php?role=merchant" class="btn btn-outline" id="merchantBtn">I'm a Merchant</a>
+    </div>
+    <div class="browse-link">
+      <a href="#" id="browseLink">Browse Marketplace →</a>
+    </div>
+  </div>
+
+  <!-- subtle spacer (just to keep rhythm, matches first screenshot separation) -->
+  <hr>
+
+  <!-- How KisanVyapaaar Works -->
+  <div class="section">
+    <div class="container" style="padding-top:0; padding-bottom:0;">
+      <h2 class="section-header" id="howItWorksTitle">How KisanVyapaar Works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3 id="step1Title">Farmer Uploads</h3>
+          <p id="step1Desc">List crops with price, quantity, and location</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3 id="step2Title">Merchants Browse</h3>
+          <p id="step2Desc">View products and make competitive offers</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3 id="step3Title">Accept Best Offer</h3>
+          <p id="step3Desc">Choose the best offer from multiple buyers</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3 id="step4Title">Direct Pickup</h3>
+          <p id="step4Desc">Merchant collects directly from farm</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Choose KisanVyapaa? -->
+  <div class="section-alt" style="border-bottom: 1px solid #d4e4d4;">
+    <div class="container">
+      <h2 class="section-header" id="whyChooseTitle">Why Choose KisanVyapaar?</h2>
+      <!-- two column layout with check marks -->
+      <div class="why-grid">
+        <!-- left column : for farmers -->
+        <div class="why-col">
+          <h3 id="forFarmersTitle">For Farmers</h3>
+          <ul class="check-list" id="farmerBenefits">
+            <li><i class="fas fa-check-circle"></i> <span id="farmerBenefit1">Get fair prices for your produce</span></li>
+            <li><i class="fas fa-check-circle"></i> <span id="farmerBenefit2">Direct negotiation with merchants</span></li>
+            <li><i class="fas fa-check-circle"></i> <span id="farmerBenefit3">No middlemen commissions</span></li>
+            <li><i class="fas fa-check-circle"></i> <span id="farmerBenefit4">Quick and easy product listing</span></li>
+          </ul>
+        </div>
+        <!-- right column: for merchants -->
+        <div class="why-col">
+          <h3 id="forMerchantsTitle">For Merchants</h3>
+          <ul class="check-list" id="merchantBenefits">
+            <li><i class="fas fa-check-circle"></i> <span id="merchantBenefit1">Direct access to fresh products</span></li>
+            <li><i class="fas fa-check-circle"></i> <span id="merchantBenefit2">Competitive pricing through offers</span></li>
+            <li><i class="fas fa-check-circle"></i> <span id="merchantBenefit3">Reliable bulk supply</span></li>
+            <li><i class="fas fa-check-circle"></i> <span id="merchantBenefit4">Build direct farmer relationships</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company statement -->
+  <div style="background: #eaf2ec; padding: 2rem 2rem 0.5rem 2rem; border-bottom: 1px solid #bcd5bc;">
+    <div class="container" style="text-align: center; max-width: 800px;">
+      <h2 style="font-size: 2rem; color: #1f4d33;" id="companyName">KisanVyapaar</h2>
+      <p style="font-size: 1.2rem; margin: 1rem 0;" id="companyTagline">Connecting farmers directly with merchants for fair trade and better prices.</p>
+    </div>
+  </div>
+
+  <!-- Footer with quick links, contact, copyright -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <!-- logo + desc -->
+      <div class="footer-col">
+        <div class="logo-area" style="color:white; margin-bottom: 0.5rem;">
+          <span class="logo-icon">🌱</span>
+          <span style="font-weight:600;">KisanVyapaar</span>
+        </div>
+        <p style="max-width: 250px;" id="footerDesc">Fair trade, direct connection, no middlemen.</p>
+      </div>
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4 style="color:white; margin-bottom: 1rem; font-size: 1.2rem;" id="quickLinksTitle">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#" id="homeLink">Home</a></li>
+          <li><a href="#" id="howItWorksLink">How It Works</a></li>
+          <li><a href="#" id="whyChooseLink">Why Choose Us</a></li>
+        </ul>
+      </div>
+      <!-- Contact Us -->
+      <div class="footer-col">
+        <h4 style="color:white; margin-bottom: 1rem; font-size: 1.2rem;" id="contactTitle">Contact Us</h4>
+        <p id="contactEmail">Email: info@kisanvyapaar.com</p>
+        <p id="contactPhone">Phone: +91 98765 43210</p>
+        <p id="contactAddress">Address: AgriTech Park, Pune, India</p>
+      </div>
+    </div>
+    <!-- copyright line -->
+    <div class="copyright" id="copyright">
+      © 2025 KisanVyapaar. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Language translations for the index page
+    const translations = {
+      en: {
+        heroTitle: "Farm to Market",
+        heroSubtitle: "Direct Farm-to-Market Platform. Eliminate middlemen, get fair prices, and build direct relationships between farmers and merchants.",
+        farmerBtn: "I'm a Farmer",
+        merchantBtn: "I'm a Merchant",
+        browseLink: "Browse Marketplace →",
+        howItWorksTitle: "How KisanVyapaar Works",
+        step1Title: "Farmer Uploads",
+        step1Desc: "List crops with price, quantity, and location",
+        step2Title: "Merchants Browse",
+        step2Desc: "View products and make competitive offers",
+        step3Title: "Accept Best Offer",
+        step3Desc: "Choose the best offer from multiple buyers",
+        step4Title: "Direct Pickup",
+        step4Desc: "Merchant collects directly from farm",
+        whyChooseTitle: "Why Choose KisanVyapaar?",
+        forFarmersTitle: "For Farmers",
+        farmerBenefit1: "Get fair prices for your produce",
+        farmerBenefit2: "Direct negotiation with merchants",
+        farmerBenefit3: "No middlemen commissions",
+        farmerBenefit4: "Quick and easy product listing",
+        forMerchantsTitle: "For Merchants",
+        merchantBenefit1: "Direct access to fresh products",
+        merchantBenefit2: "Competitive pricing through offers",
+        merchantBenefit3: "Reliable bulk supply",
+        merchantBenefit4: "Build direct farmer relationships",
+        companyName: "KisanVyapaar",
+        companyTagline: "Connecting farmers directly with merchants for fair trade and better prices.",
+        footerDesc: "Fair trade, direct connection, no middlemen.",
+        quickLinksTitle: "Quick Links",
+        homeLink: "Home",
+        howItWorksLink: "How It Works",
+        whyChooseLink: "Why Choose Us",
+        contactTitle: "Contact Us",
+        contactEmail: "Email: info@kisanvyapaar.com",
+        contactPhone: "Phone: +91 98765 43210",
+        contactAddress: "Address: AgriTech Park, Pune, India",
+        copyright: "© 2025 KisanVyapaar. All rights reserved."
+      },
+      hi: {
+        heroTitle: "फार्म टू मार्केट",
+        heroSubtitle: "डायरेक्ट फार्म-टू-मार्केट प्लेटफॉर्म। बिचौलियों को हटाएं, उचित मूल्य प्राप्त करें और किसानों और व्यापारियों के बीच सीधा संबंध बनाएं।",
+        farmerBtn: "मैं किसान हूं",
+        merchantBtn: "मैं व्यापारी हूं",
+        browseLink: "बाजार देखें →",
+        howItWorksTitle: "किसानव्यापार कैसे काम करता है",
+        step1Title: "किसान अपलोड करें",
+        step1Desc: "मूल्य, मात्रा और स्थान के साथ फसलों की सूची बनाएं",
+        step2Title: "व्यापारी देखें",
+        step2Desc: "उत्पाद देखें और प्रतिस्पर्धी ऑफर दें",
+        step3Title: "सर्वोत्तम ऑफर स्वीकार करें",
+        step3Desc: "कई खरीदारों में से सर्वोत्तम ऑफर चुनें",
+        step4Title: "डायरेक्ट पिकअप",
+        step4Desc: "व्यापारी सीधे खेत से संग्रह करता है",
+        whyChooseTitle: "किसानव्यापार क्यों चुनें?",
+        forFarmersTitle: "किसानों के लिए",
+        farmerBenefit1: "अपनी उपज के लिए उचित मूल्य प्राप्त करें",
+        farmerBenefit2: "व्यापारियों के साथ सीधी बातचीत",
+        farmerBenefit3: "कोई बिचौलिया कमीशन नहीं",
+        farmerBenefit4: "त्वरित और आसान उत्पाद लिस्टिंग",
+        forMerchantsTitle: "व्यापारियों के लिए",
+        merchantBenefit1: "ताजा उत्पादों तक सीधी पहुंच",
+        merchantBenefit2: "ऑफर के माध्यम से प्रतिस्पर्धी मूल्य निर्धारण",
+        merchantBenefit3: "विश्वसनीय थोक आपूर्ति",
+        merchantBenefit4: "सीधे किसान संबंध बनाएं",
+        companyName: "किसानव्यापार",
+        companyTagline: "किसानों को सीधे व्यापारियों से जोड़ना निष्पक्ष व्यापार और बेहतर मूल्य के लिए।",
+        footerDesc: "निष्पक्ष व्यापार, सीधा संबंध, कोई बिचौलिया नहीं।",
+        quickLinksTitle: "त्वरित लिंक",
+        homeLink: "होम",
+        howItWorksLink: "यह कैसे काम करता है",
+        whyChooseLink: "हमें क्यों चुनें",
+        contactTitle: "संपर्क करें",
+        contactEmail: "ईमेल: info@kisanvyapaar.com",
+        contactPhone: "फोन: +91 98765 43210",
+        contactAddress: "पता: एग्रीटेक पार्क, पुणे, भारत",
+        copyright: "© 2025 किसानव्यापार। सर्वाधिकार सुरक्षित।"
+      },
+      mr: {
+        heroTitle: "शेत ते बाजार",
+        heroSubtitle: "डायरेक्ट फार्म-टू-मार्केट प्लॅटफॉर्म. मध्यस्थ काढून टाका, योग्य किंमती मिळवा आणि शेतकरी आणि व्यापाऱ्यांमध्ये थेट संबंध निर्माण करा.",
+        farmerBtn: "मी शेतकरी आहे",
+        merchantBtn: "मी व्यापारी आहे",
+        browseLink: "बाजार पहा →",
+        howItWorksTitle: "किसानव्यापार कसे कार्य करते",
+        step1Title: "शेतकरी अपलोड करतो",
+        step1Desc: "किंमत, प्रमाण आणि स्थानासह पिकांची यादी करा",
+        step2Title: "व्यापारी ब्राउझ करतात",
+        step2Desc: "उत्पादने पहा आणि स्पर्धात्मक ऑफर करा",
+        step3Title: "सर्वोत्तम ऑफर स्वीकारा",
+        step3Desc: "अनेक खरेदीदारांकडून सर्वोत्तम ऑफर निवडा",
+        step4Title: "थेट पिकअप",
+        step4Desc: "व्यापारी थेट शेतातून संग्रह करतो",
+        whyChooseTitle: "किसानव्यापार का निवडाल?",
+        forFarmersTitle: "शेतकऱ्यांसाठी",
+        farmerBenefit1: "तुमच्या उत्पन्नासाठी योग्य किंमती मिळवा",
+        farmerBenefit2: "व्यापाऱ्यांशी थेट चर्चा",
+        farmerBenefit3: "मध्यस्थ कमिशन नाही",
+        farmerBenefit4: "जलद आणि सोपी उत्पादन यादी",
+        forMerchantsTitle: "व्यापाऱ्यांसाठी",
+        merchantBenefit1: "ताज्या उत्पादनांपर्यंत थेट प्रवेश",
+        merchantBenefit2: "ऑफरद्वारे स्पर्धात्मक किंमत",
+        merchantBenefit3: "विश्वसनीय मोठ्या प्रमाणात पुरवठा",
+        merchantBenefit4: "थेट शेतकरी संबंध निर्माण करा",
+        companyName: "किसानव्यापार",
+        companyTagline: "शेतकऱ्यांना थेट व्यापाऱ्यांशी जोडणे न्याय्य व्यापार आणि चांगल्या किमतींसाठी.",
+        footerDesc: "न्याय्य व्यापार, थेट कनेक्शन, मध्यस्थ नाही.",
+        quickLinksTitle: "द्रुत लिंक्स",
+        homeLink: "मुखपृष्ठ",
+        howItWorksLink: "हे कसे कार्य करते",
+        whyChooseLink: "आम्हाला का निवडाल",
+        contactTitle: "संपर्क साधा",
+        contactEmail: "ईमेल: info@kisanvyapaar.com",
+        contactPhone: "फोन: +91 98765 43210",
+        contactAddress: "पत्ता: एग्रीटेक पार्क, पुणे, भारत",
+        copyright: "© 2025 किसानव्यापार. सर्व हक्क राखीव."
+      }
+    };
+
+    // Get current language from URL or default to English
+    function getCurrentLanguage() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const lang = urlParams.get('lang');
+      return (lang && translations[lang]) ? lang : 'en';
+    }
+
+    // Set active language button
+    function setActiveLanguage(lang) {
+      const langBtns = document.querySelectorAll('.lang-btn');
+      langBtns.forEach(btn => {
+        if (btn.getAttribute('href').includes(`lang=${lang}`)) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // Update page content based on selected language
+    function updateLanguage(lang) {
+      const t = translations[lang];
+      
+      // Update all elements with IDs
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
+      document.getElementById('farmerBtn').textContent = t.farmerBtn;
+      document.getElementById('merchantBtn').textContent = t.merchantBtn;
+      document.getElementById('browseLink').textContent = t.browseLink;
+      document.getElementById('howItWorksTitle').textContent = t.howItWorksTitle;
+      document.getElementById('step1Title').textContent = t.step1Title;
+      document.getElementById('step1Desc').textContent = t.step1Desc;
+      document.getElementById('step2Title').textContent = t.step2Title;
+      document.getElementById('step2Desc').textContent = t.step2Desc;
+      document.getElementById('step3Title').textContent = t.step3Title;
+      document.getElementById('step3Desc').textContent = t.step3Desc;
+      document.getElementById('step4Title').textContent = t.step4Title;
+      document.getElementById('step4Desc').textContent = t.step4Desc;
+      document.getElementById('whyChooseTitle').textContent = t.whyChooseTitle;
+      document.getElementById('forFarmersTitle').textContent = t.forFarmersTitle;
+      document.getElementById('farmerBenefit1').textContent = t.farmerBenefit1;
+      document.getElementById('farmerBenefit2').textContent = t.farmerBenefit2;
+      document.getElementById('farmerBenefit3').textContent = t.farmerBenefit3;
+      document.getElementById('farmerBenefit4').textContent = t.farmerBenefit4;
+      document.getElementById('forMerchantsTitle').textContent = t.forMerchantsTitle;
+      document.getElementById('merchantBenefit1').textContent = t.merchantBenefit1;
+      document.getElementById('merchantBenefit2').textContent = t.merchantBenefit2;
+      document.getElementById('merchantBenefit3').textContent = t.merchantBenefit3;
+      document.getElementById('merchantBenefit4').textContent = t.merchantBenefit4;
+      document.getElementById('companyName').textContent = t.companyName;
+      document.getElementById('companyTagline').textContent = t.companyTagline;
+      document.getElementById('footerDesc').textContent = t.footerDesc;
+      document.getElementById('quickLinksTitle').textContent = t.quickLinksTitle;
+      document.getElementById('homeLink').textContent = t.homeLink;
+      document.getElementById('howItWorksLink').textContent = t.howItWorksLink;
+      document.getElementById('whyChooseLink').textContent = t.whyChooseLink;
+      document.getElementById('contactTitle').textContent = t.contactTitle;
+      document.getElementById('contactEmail').textContent = t.contactEmail;
+      document.getElementById('contactPhone').textContent = t.contactPhone;
+      document.getElementById('contactAddress').textContent = t.contactAddress;
+      document.getElementById('copyright').textContent = t.copyright;
+      
+      // Update registration links to preserve language
+      document.getElementById('farmerBtn').href = `registration.php?role=farmer&lang=${lang}`;
+      document.getElementById('merchantBtn').href = `registration.php?role=merchant&lang=${lang}`;
+      
+      setActiveLanguage(lang);
+    }
+
+    // Function to handle language change
+    function setLanguage(lang) {
+      if (translations[lang]) {
+        // Update URL without page reload
+        const url = new URL(window.location);
+        url.searchParams.set('lang', lang);
+        window.history.pushState({}, '', url);
+        
+        // Update page content
+        updateLanguage(lang);
+      }
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentLang = getCurrentLanguage();
+      updateLanguage(currentLang);
+      
+      // Add click handlers to language buttons
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const href = this.getAttribute('href');
+          const lang = href.split('lang=')[1];
+          setLanguage(lang);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

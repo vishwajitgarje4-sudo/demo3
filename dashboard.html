@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KisanVyapaar · Farmer & Merchant with Messaging</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #e5f0e5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .dashboard-container {
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    /* top bar */
+    .top-bar {
+      background: #ffffff;
+      border-radius: 40px 40px 20px 20px;
+      padding: 1.2rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 16px rgba(30, 60, 30, 0.15);
+      border: 1px solid #c8e0c8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      background: #1e6e3b;
+      color: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .logo-text h2 {
+      font-size: 1.8rem;
+      color: #1a4f2a;
+      line-height: 1.2;
+    }
+
+    .logo-text .welcome {
+      font-size: 1rem;
+      color: #4b7a58;
+    }
+
+    .role-switch {
+      display: flex;
+      gap: 1rem;
+      background: #def0de;
+      padding: 0.5rem;
+      border-radius: 50px;
+      border: 2px solid #aad0aa;
+    }
+
+    .role-btn {
+      padding: 0.5rem 2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      background: transparent;
+      color: #1d4f2a;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .role-btn.active {
+      background: #1f6d39;
+      color: white;
+      box-shadow: 0 4px 0 #0c421c;
+    }
+
+    .logout-btn {
+      background: #fff2f0;
+      border: 2px solid #dbb2b2;
+      color: #a14343;
+      padding: 0.5rem 2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* dashboard grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr 320px;
+      gap: 1.8rem;
+    }
+
+    /* sidebar */
+    .sidebar {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+      border: 1px solid #c0ddc0;
+      box-shadow: 0 10px 20px rgba(0,40,0,0.05);
+      height: fit-content;
+    }
+
+    .sidebar h3 {
+      font-size: 1.8rem;
+      color: #1b542b;
+      margin-bottom: 1.8rem;
+      border-bottom: 3px solid #c5e5c5;
+      padding-bottom: 0.6rem;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+    }
+
+    .sidebar-menu li {
+      margin-bottom: 1.2rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #1c4828;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      background: #f0faf0;
+      border: 2px solid #c2e0c2;
+      cursor: default;
+    }
+
+    .sidebar-menu li i {
+      color: #2c8844;
+      width: 24px;
+    }
+
+    /* main content */
+    .main-card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 2rem 2.2rem;
+      border: 1px solid #c0ddc0;
+      box-shadow: 0 10px 20px rgba(0,40,0,0.05);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1b542b;
+      margin-bottom: 1.5rem;
+      border-bottom: 3px solid #cef0ce;
+      padding-bottom: 0.5rem;
+    }
+
+    /* form fields (kept minimal for messaging) */
+    .field {
+      margin-bottom: 1.5rem;
+    }
+
+    .field-label {
+      font-weight: 700;
+      color: #1e4d2a;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .input-symbol {
+      display: flex;
+      align-items: center;
+      background: #f6fff6;
+      border: 2px solid #c0ddc0;
+      border-radius: 28px;
+      padding: 0.2rem 1rem;
+    }
+
+    .input-symbol input, .input-symbol textarea {
+      border: none;
+      background: transparent;
+      padding: 0.7rem 0;
+      font-size: 1rem;
+      width: 100%;
+      outline: none;
+      resize: none;
+    }
+
+    .input-symbol textarea {
+      min-height: 80px;
+    }
+
+    .dash-prefix {
+      color: #3b7849;
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-right: 8px;
+      align-self: flex-start;
+    }
+
+    /* messaging panel (right column) */
+    .messaging-panel {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 1.8rem;
+      border: 1px solid #c0ddc0;
+      box-shadow: 0 10px 20px rgba(0,40,0,0.05);
+      height: fit-content;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .messaging-panel h3 {
+      font-size: 1.8rem;
+      color: #1b542b;
+      margin-bottom: 1.2rem;
+      border-bottom: 3px solid #cef0ce;
+      padding-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .message-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    .message-bubble {
+      background: #f0faf0;
+      border-radius: 24px;
+      padding: 1rem 1.2rem;
+      border: 2px solid #b8dcb8;
+      position: relative;
+    }
+
+    .message-bubble.sent {
+      background: #dff0df;
+      border-color: #8fc98f;
+      margin-left: 20px;
+    }
+
+    .message-bubble.received {
+      margin-right: 20px;
+    }
+
+    .message-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #3e704b;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .message-content {
+      color: #1d4227;
+      font-size: 1rem;
+      word-break: break-word;
+    }
+
+    .message-time {
+      font-size: 0.7rem;
+      color: #688f73;
+      margin-top: 0.3rem;
+      text-align: right;
+    }
+
+    .new-message-area {
+      margin-top: 1.2rem;
+      border-top: 2px dashed #b8d8b8;
+      padding-top: 1.2rem;
+    }
+
+    .send-btn {
+      background: #1f6d39;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 0.8rem;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 4px 0 #0c421c;
+    }
+
+    .send-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 #0c421c;
+    }
+
+    /* search footer (simplified as requested) */
+    .search-footer {
+      margin: 2rem 0 1rem;
+      background: white;
+      border-radius: 60px;
+      padding: 0.8rem 2rem;
+      display: flex;
+      align-items: center;
+      border: 2px solid #b8dcb8;
+      max-width: 400px;
+    }
+
+    .search-footer i {
+      color: #36804b;
+      font-size: 1.4rem;
+      margin-right: 15px;
+    }
+
+    .search-footer span {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #1a572b;
+    }
+
+    /* status bar exactly as image: IN ENG 9:49 PM 2/16/2026 */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1f3c29;
+      color: #e0ffd6;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* removed special offer / notes card completely */
+    /* responsive */
+    @media (max-width: 1100px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="dashboard-container">
+  <!-- top bar with role switcher -->
+  <div class="top-bar">
+    <div class="logo-area">
+      <div class="logo-icon">🌾</div>
+      <div class="logo-text">
+        <h2>KisanVyapaar</h2>
+        <span class="welcome" id="welcomeMsg">Welcome, Farmer!</span>
+      </div>
+    </div>
+    <div class="role-switch" id="roleSwitch">
+      <button class="role-btn active" id="farmerRoleBtn" onclick="switchRole('farmer')">👨‍🌾 Farmer</button>
+      <button class="role-btn" id="merchantRoleBtn" onclick="switchRole('merchant')">🛒 Merchant</button>
+    </div>
+    <div class="logout-btn" onclick="alert('Logout clicked — redirect to login')">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </div>
+  </div>
+
+  <!-- main grid: left sidebar + center main + right messaging -->
+  <div class="dashboard-grid">
+    <!-- left sidebar -->
+    <div class="sidebar" id="sidebar">
+      <h3 id="sidebarTitle">Farmer Dashboard</h3>
+      <ul class="sidebar-menu" id="sidebarMenu">
+        <li><i class="fas fa-cloud-upload-alt"></i> Upload Products</li>
+        <li><i class="fas fa-box"></i> My Products</li>
+        <li><i class="fas fa-truck"></i> Orders</li>
+        <li><i class="fas fa-sliders-h"></i> Profile Settings</li>
+      </ul>
+    </div>
+
+    <!-- main content (placeholder - messaging is now separate) -->
+    <div class="main-card" id="mainContent">
+      <div id="farmerContent">
+        <div class="section-title">📋 Product Overview</div>
+        <div class="field">
+          <div class="field-label"><i class="fas fa-seedling"></i> Recent Listings</div>
+          <div class="input-symbol"><span class="dash-prefix">–</span><input value="Tomatoes - 50kg - ₹25/kg" readonly></div>
+        </div>
+        <div class="field">
+          <div class="field-label"><i class="fas fa-chart-line"></i> Today's Orders</div>
+          <div class="input-symbol"><span class="dash-prefix">–</span><input value="3 new orders" readonly></div>
+        </div>
+        <div style="background:#ecf9ec; border-radius:28px; padding:1rem; margin-top:1rem;">
+          <p><i class="fas fa-check-circle" style="color:#1e6e3b;"></i> Quick actions: Message your buyers via right panel</p>
+        </div>
+      </div>
+      <div id="merchantContent" style="display:none;">
+        <div class="section-title">📦 Market Feed</div>
+        <div class="field">
+          <div class="field-label"><i class="fas fa-search"></i> Available crops</div>
+          <div class="input-symbol"><span class="dash-prefix">–</span><input value="Fresh potatoes, wheat, onions" readonly></div>
+        </div>
+        <div class="field">
+          <div class="field-label"><i class="fas fa-tag"></i> Your active bids</div>
+          <div class="input-symbol"><span class="dash-prefix">–</span><input value="2 bids pending" readonly></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MESSAGING SYSTEM (for both farmer and merchant, dynamic) -->
+    <div class="messaging-panel" id="messagingPanel">
+      <h3><i class="fas fa-comments"></i> <span id="chatTitle">Farmer Chat</span></h3>
+      <div class="message-list" id="messageList">
+        <!-- messages will be inserted by js -->
+      </div>
+      <div class="new-message-area">
+        <div class="field">
+          <div class="field-label"><i class="fas fa-pen"></i> New message</div>
+          <div class="input-symbol">
+            <span class="dash-prefix">–</span>
+            <textarea id="messageInput" placeholder="Type your message..."></textarea>
+          </div>
+        </div>
+        <button class="send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i> Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- search footer (simplified) -->
+  <div class="search-footer">
+    <i class="fas fa-search"></i>
+    <span>Search</span>
+  </div>
+
+  <!-- status bar exactly as requested: IN ENG 9:49 PM 2/16/2026 (no extra icons) -->
+  <div class="status-bar">
+    <span>🇮🇳 IN ENG</span>
+    <span>9:49 PM</span>
+    <span>2/16/2026</span>
+  </div>
+</div>
+
+<script>
+  // ---------- MESSAGING SYSTEM ----------
+  let messages = [
+    { role: 'farmer', text: 'Hello, interested in your tomatoes', sender: 'Ramesh (Farmer)', time: '9:30 AM' },
+    { role: 'merchant', text: 'I can offer ₹24 per kg', sender: 'Suresh (Merchant)', time: '9:35 AM' },
+    { role: 'farmer', text: 'Deal! When can you pick up?', sender: 'Ramesh (Farmer)', time: '9:40 AM' },
+  ];
+
+  function renderMessages(activeRole) {
+    const messageList = document.getElementById('messageList');
+    const chatTitle = document.getElementById('chatTitle');
+    chatTitle.innerText = activeRole === 'farmer' ? 'Farmer Chat' : 'Merchant Chat';
+    
+    // filter messages based on role? we show all but highlight context
+    let html = '';
+    messages.forEach((msg, index) => {
+      // decide if message is "sent" by current role or received
+      const isSent = (activeRole === 'farmer' && msg.role === 'farmer') || (activeRole === 'merchant' && msg.role === 'merchant');
+      const bubbleClass = isSent ? 'sent' : 'received';
+      html += `<div class="message-bubble ${bubbleClass}">
+        <div class="message-header">${msg.sender}</div>
+        <div class="message-content">${msg.text}</div>
+        <div class="message-time">${msg.time}</div>
+      </div>`;
+    });
+    messageList.innerHTML = html;
+    messageList.scrollTop = messageList.scrollHeight;
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('messageInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    const activeRole = document.getElementById('farmerRoleBtn').classList.contains('active') ? 'farmer' : 'merchant';
+    const senderName = activeRole === 'farmer' ? 'You (Farmer)' : 'You (Merchant)';
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    
+    messages.push({
+      role: activeRole,
+      text: text,
+      sender: senderName,
+      time: timeStr
+    });
+    
+    renderMessages(activeRole);
+    input.value = '';
+  }
+
+  // ---------- ROLE SWITCHING (updates sidebar, main content, messaging) ----------
+  function switchRole(role) {
+    const farmerBtn = document.getElementById('farmerRoleBtn');
+    const merchantBtn = document.getElementById('merchantRoleBtn');
+    const farmerContent = document.getElementById('farmerContent');
+    const merchantContent = document.getElementById('merchantContent');
+    const sidebarTitle = document.getElementById('sidebarTitle');
+    const sidebarMenu = document.getElementById('sidebarMenu');
+    const welcomeMsg = document.getElementById('welcomeMsg');
+
+    if (role === 'farmer') {
+      farmerBtn.classList.add('active');
+      merchantBtn.classList.remove('active');
+      farmerContent.style.display = 'block';
+      merchantContent.style.display = 'none';
+      sidebarTitle.innerText = 'Farmer Dashboard';
+      sidebarMenu.innerHTML = `
+        <li><i class="fas fa-cloud-upload-alt"></i> Upload Products</li>
+        <li><i class="fas fa-box"></i> My Products</li>
+        <li><i class="fas fa-truck"></i> Orders</li>
+        <li><i class="fas fa-sliders-h"></i> Profile Settings</li>
+      `;
+      welcomeMsg.innerText = 'Welcome, Farmer!';
+    } else {
+      merchantBtn.classList.add('active');
+      farmerBtn.classList.remove('active');
+      farmerContent.style.display = 'none';
+      merchantContent.style.display = 'block';
+      sidebarTitle.innerText = 'Merchant Dashboard';
+      sidebarMenu.innerHTML = `
+        <li><i class="fas fa-search"></i> Browse Listings</li>
+        <li><i class="fas fa-hand-holding-usd"></i> My Bids</li>
+        <li><i class="fas fa-truck"></i> Orders</li>
+        <li><i class="fas fa-user-cog"></i> Profile Settings</li>
+      `;
+      welcomeMsg.innerText = 'Welcome, Merchant!';
+    }
+    // re-render messages with new active role context
+    renderMessages(role);
+  }
+
+  // initial render
+  window.onload = function() {
+    switchRole('farmer');
+  };
+</script>
+</body>
+</html>
